@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>江湖无禁 · 十种武侠美术风格</title>
+<style>
+:root {
+  color-scheme:dark; --ink:#101414; --text:#f6efdd; --muted:#b3b8b5; --line:#344040; --gold:#efd09c;
+  --song:"Songti SC",STSong,SimSun,serif;
+  background:var(--ink); color:var(--text); font:14px/1.55 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+}
+* {box-sizing:border-box}
+body,h1,h2,p,figure {margin:0}
+body:has(dialog[open]) {overflow:hidden}
+button,select,a {border:0; color:inherit; background:none; font:inherit; cursor:pointer; text-decoration:none}
+button {padding:0}
+:focus-visible {outline:2px solid var(--gold); outline-offset:-2px}
+[hidden] {display:none!important}
+header,.tools,.bar,.pairLabels,.menu,footer,h1,.line,.mark {display:flex; align-items:center}
+header,.bar,footer,.line {justify-content:space-between}
+header,.bar,footer {gap:10px}
+body>header,main {max-width:1740px; margin:auto; padding-inline:clamp(14px,3.5vw,64px)}
+header {padding-block:clamp(22px,3vw,46px)}
+.mark {gap:14px}
+.seal {background:#ae3729; color:#ffe4c7; border:1px solid #ce715e; box-shadow:inset 0 0 0 2px #ae3729,inset 0 0 0 3px #e39977; font:600 19px/1.1 "Kaiti SC",KaiTi,serif; writing-mode:vertical-rl; padding:7px 5px; transform:rotate(-4deg)}
+h1 {font:600 clamp(23px,2.2vw,36px)/1.25 var(--song); letter-spacing:.1em}
+header p {margin-top:6px; letter-spacing:.09em; color:var(--muted); font-size:13px}
+.tools,.menu {gap:8px}
+.ctrl {display:inline-flex; align-items:center; justify-content:center; min-height:42px; min-width:42px; gap:7px; padding:0 14px; border:1px solid var(--line); border-radius:5px; white-space:nowrap}
+.primary {color:var(--gold); border-color:#746148; background:#2d281f}
+.icon {width:42px; padding:0}
+svg {width:19px; height:19px; fill:none; stroke:currentColor; stroke-width:1.65; stroke-linecap:round; stroke-linejoin:round}
+main {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(18px,2.5vw,44px) clamp(12px,2vw,32px); padding-bottom:50px}
+.tile {position:relative; display:block; width:100%; text-align:left}
+img {display:block; width:100%; height:auto; object-fit:contain; background:#090c0d}
+.tile img {aspect-ratio:16/9}
+.line {gap:10px; padding-block:11px 0}
+.style {font:600 clamp(17px,1.35vw,22px)/1.3 var(--song); letter-spacing:.08em}
+b {font:500 14px/1 ui-monospace,monospace; color:var(--gold); letter-spacing:.06em; margin-right:12px}
+.line svg {color:var(--muted)}
+dialog {width:100%; max-width:none; height:100%; max-height:none; background:#0b0f10; padding:0; border:none; margin:0; color:var(--text)}
+dialog[open] {display:grid; grid-template-rows:auto minmax(0,1fr) auto; padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+dialog::backdrop {background:#0b0f10}
+.bar,footer {padding:10px clamp(10px,2vw,30px)}
+.bar {border-bottom:1px solid #252d2c}
+h2 {font:600 19px/1.3 var(--song); letter-spacing:.06em}
+footer {border-top:1px solid #252d2c}
+.hints {color:var(--muted); font-size:13px}
+#stage {display:grid; grid-template-columns:minmax(0,1fr); min-height:0; background:#070909; touch-action:pan-y pinch-zoom}
+#stage.split {grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px}
+.canvas,.canvas img {min-height:0; width:100%; height:100%}
+.canvas {display:block; cursor:zoom-in; overflow:hidden}
+.canvas img {background:none; pointer-events:none}
+#stage:not(.split) .canvas {cursor:zoom-out}
+.pairLabels {gap:8px}
+select {appearance:auto; padding:0 5px; height:42px; background:#182020; border:1px solid var(--line); border-radius:4px}
+#count {font:13px/1.1 ui-monospace,monospace; letter-spacing:.06em; min-width:68px; text-align:center; color:var(--gold)}
+@media (hover:hover) {
+  .ctrl:hover,select:hover {color:var(--gold); background:#31302a}
+  .tile:hover .line,.tile:hover svg {color:var(--gold)}
+  .tile:hover img {outline:1px solid #d8b67b; outline-offset:3px}
+}
+@media (max-width:900px) {
+  .hints {display:none}
+  .ctrl {padding:0 9px}
+  .icon {padding:0}
+}
+@media (max-width:700px) {
+  main {grid-template-columns:minmax(0,1fr)}
+  .seal {font-size:16px}
+  .mark {gap:10px}
+  header p {font-size:11px; letter-spacing:.02em}
+  header .ctrl {font-size:13px; gap:5px}
+  h2 {font-size:16px}
+  .bar,footer {padding-block:7px}
+  .bar,.pairLabels,.tools,.menu {gap:5px}
+  .bar .ctrl {font-size:13px}
+  .pairLabels {justify-content:center; width:100%; order:2}
+  .pairLabels select {font-size:13px; min-width:0; flex:1}
+  .bar:has(.pairLabels:not([hidden])) {flex-wrap:wrap}
+  .bar:has(.pairLabels:not([hidden])) .tools {margin-left:auto}
+  .bar:has(.pairLabels:not([hidden]))::before {content:"双图对照"; font:600 16px/1.3 var(--song); letter-spacing:.08em}
+  #raw {font-size:13px}
+}
+@media (max-aspect-ratio:1/1) {
+  #stage.split {grid-template-columns:minmax(0,1fr); grid-template-rows:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:380px) {
+  header .ctrl svg,.bar .primary svg,.seal {display:none}
+  .bar .primary,h2 {font-size:13px}
+  .ctrl {padding-inline:6px}
+  .icon {padding:0}
+}
+@media (max-height:480px) {
+  .bar,footer {padding-block:3px}
+  .ctrl,select {height:34px; min-height:34px}
+  .bar:has(.pairLabels:not([hidden])) {flex-wrap:nowrap}
+  .bar:has(.pairLabels:not([hidden]))::before {display:none}
+  .pairLabels {order:0; min-width:0}
+  .bar .primary svg {display:none}
+}
+</style>
+</head>
+<body>
+<svg aria-hidden="true" style="position:absolute;width:0;height:0" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="compareIcon" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="1.5"/><path d="M12 4v16"/></symbol>
+  <symbol id="openIcon" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></symbol>
+</svg>
+<header>
+  <div class="mark">
+    <span class="seal" aria-hidden="true">江湖</span>
+    <div><h1>江湖无禁</h1><p>十种武侠美术风格 · 静态概念图</p></div>
+  </div>
+  <button class="ctrl primary" id="startPair" aria-keyshortcuts="C"><svg aria-hidden="true"><use href="#compareIcon"/></svg>双图对照</button>
+</header>
+<main id="grid" aria-label="全部十种风格"></main>
+<dialog id="viewer" aria-label="查看概念图">
+  <div class="bar">
+    <h2 id="caption" aria-live="polite"></h2>
+    <div id="selectors" class="pairLabels" hidden>
+      <select id="first" aria-label="第一张概念图"></select>
+      <button class="ctrl icon" id="swap" title="交换位置" aria-label="交换两图位置"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m16 3 5 5H3m5 13-5-5h18"/></svg></button>
+      <select id="second" aria-label="第二张概念图"></select>
+    </div>
+    <div class="tools">
+      <button class="ctrl primary" id="toggle" aria-keyshortcuts="C"><svg aria-hidden="true"><use href="#compareIcon"/></svg><span>双图对照</span></button>
+      <button class="ctrl icon" id="exit" autofocus aria-label="返回全览" title="返回全览（Esc）"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M5 19 19 5"/></svg></button>
+    </div>
+  </div>
+  <div id="stage">
+    <button class="canvas" id="pinned" hidden><img draggable="false" alt=""></button>
+    <button class="canvas" id="current"><img draggable="false" alt=""></button>
+  </div>
+  <footer>
+    <button class="ctrl" id="all">全览</button>
+    <span class="hints" id="tip"></span>
+    <nav class="menu" aria-label="切换概念图">
+      <button class="ctrl icon" id="prev" aria-label="上一张" title="上一张（←）"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+      <span id="count" aria-live="polite"></span>
+      <button class="ctrl icon" id="next" aria-label="下一张" title="下一张（→）"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+    </nav>
+    <a class="ctrl" id="raw" target="_blank" rel="noopener">原图 ↗</a>
+  </footer>
+</dialog>
+<script>
+const files = ['01-电影写实','02-国风三维动画','03-青绿工笔','04-国漫赛璐璐','05-泼墨写意','06-热血港漫','07-低多边形','08-复古像素','09-定格泥塑','10-立体剪纸'];
+const el = id => document.getElementById(id);
+const viewer = el('viewer'), stage = el('stage'), first = el('first'), second = el('second');
+const label = i => files[i].replace('-', '　');
+const path = i => files[i]+'.png';
+const size = files.length;
+let a = 0, b = 1, pair = false;
+files.forEach((file,i) => {
+  const tile = document.createElement('button');
+  tile.className = 'tile';
+  tile.innerHTML = '<img alt=""><span class="line"><span class="style"><b>'+file.slice(0,2)+'</b>'+file.slice(3)+'</span><svg aria-hidden="true"><use href="#openIcon"/></svg></span>';
+  const image = tile.querySelector('img');
+  image.alt = '江南屋顶交锋';
+  image.src = path(i);
+  tile.setAttribute('aria-label','放大查看 '+label(i));
+  tile.onclick = () => showOne(i);
+  el('grid').append(tile);
+  for (const select of [first,second]) select.add(new Option(label(i),i));
+});
+function place(id,i) {
+  const button = el(id), image = button.querySelector('img');
+  button.setAttribute('aria-label',(pair?'放大查看 ':'回到全览 ')+label(i));
+  image.alt = label(i)+' · 江南屋顶交锋';
+  if (image.getAttribute('src')!==path(i)) image.src = path(i);
+}
+function draw() {
+  el('selectors').hidden = el('pinned').hidden = !pair;
+  el('caption').hidden = pair;
+  el('caption').textContent = label(b);
+  el('toggle').querySelector('span').textContent = pair?'单图查看':'双图对照';
+  stage.classList.toggle('split',pair);
+  if (pair) {
+    first.value = a;
+    second.value = b;
+    place('pinned',a);
+  }
+  place('current',b);
+  el('count').textContent = files[b].slice(0,2)+' / 10';
+  el('tip').textContent = pair?'第一张固定，方向键切换第二张。点图可放大。':'← → 切换　·　1–9、0 选图　·　C 对照　·　Esc 全览';
+  el('raw').textContent = pair?'第二张原图 ↗':'原图 ↗';
+  el('raw').href = path(b);
+  if (!viewer.open) viewer.showModal();
+}
+function showOne(i) {
+  if (i===a) a=b;
+  b=i;
+  pair=false;
+  draw();
+}
+function showPair() {
+  pair=true;
+  if (a===b) b=(a+1)%size;
+  draw();
+}
+function togglePair() {
+  if (!viewer.open) return showPair();
+  if (pair) return showOne(b);
+  [a,b]=[b,a];
+  showPair();
+}
+function setB(i) {
+  if (i===a) a=b;
+  b=i;
+  draw();
+}
+function step(delta) {
+  let i=b;
+  do { i=(i+delta+size)%size; } while (pair && i===a);
+  setB(i);
+}
+first.onchange = () => {
+  const i=Number(first.value);
+  if (i===b) b=a;
+  a=i;
+  draw();
+};
+second.onchange = () => setB(Number(second.value));
+el('startPair').onclick = showPair;
+el('toggle').onclick = togglePair;
+el('exit').onclick = el('all').onclick = () => viewer.close();
+el('prev').onclick = () => step(-1);
+el('next').onclick = () => step(1);
+el('swap').onclick = () => setB(a);
+el('pinned').onclick = () => showOne(a);
+el('current').onclick = () => pair?showOne(b):viewer.close();
+document.addEventListener('keydown', e => {
+  if (e.ctrlKey || e.altKey || e.metaKey || e.isComposing) return;
+  if (e.target.tagName==='SELECT' && e.key.toLowerCase()!=='c') return;
+  if (e.key.toLowerCase()==='c' && !e.repeat) togglePair();
+  else if (/^[0-9]$/.test(e.key)) {
+    const i=(Number(e.key)+9)%10;
+    if (viewer.open) setB(i); else showOne(i);
+  } else if (viewer.open && ['ArrowRight','ArrowLeft'].includes(e.key)) {
+    e.preventDefault();
+    step(e.key==='ArrowRight'?1:-1);
+  }
+});
+let touch=null;
+stage.addEventListener('touchstart', e => {touch=e.touches.length===1?e.touches[0]:null}, {passive:true});
+stage.addEventListener('touchend', e => {
+  if (!touch) return;
+  const dx=e.changedTouches[0].clientX-touch.clientX, dy=e.changedTouches[0].clientY-touch.clientY;
+  touch=null;
+  if (Math.abs(dx)>45 && Math.abs(dx)>Math.abs(dy)*1.5) {
+    if (e.cancelable) e.preventDefault();
+    step(dx<0?1:-1);
+  }
+}, {passive:false});
+stage.addEventListener('touchcancel', () => {touch=null});
+</script>
+</body>
+</html>

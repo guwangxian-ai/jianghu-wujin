@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>江湖无禁 · 建模风格对比</title>
+<style>
+  :root {
+    color-scheme: dark;
+    --ink: #101617;
+    --gold: #ebca90;
+    --paper: #f6efdf;
+    --dim: #a8b0ad;
+    --line: #2b3434;
+    --song: "Songti SC", STSong, SimSun, serif;
+    background: var(--ink);
+    color: var(--paper);
+    font: 14px/1.4 -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+  }
+  * { box-sizing: border-box }
+  body {
+    display: grid;
+    grid-template-columns: minmax(0,1fr);
+    grid-template-rows: auto minmax(0,1fr) auto;
+    height: 100vh;
+    height: 100dvh;
+    margin: 0;
+    padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  button {
+    font: inherit;
+    color: inherit;
+    border: none;
+    background: none;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  :focus-visible { outline: 2px solid var(--gold); outline-offset: -2px }
+  [hidden] { display: none !important }
+  header, h1, .actions, .tool, .guide, footer, figcaption, .choice {
+    display: flex;
+    align-items: center;
+  }
+  header {
+    border-bottom: 1px solid var(--line);
+    justify-content: space-between;
+    padding: 0 clamp(8px, 2vw, 36px);
+    min-height: 56px;
+    white-space: nowrap;
+  }
+  h1 { font: 600 20px/1 var(--song); letter-spacing: .11em; margin: 0; gap: 12px }
+  h1::before {
+    content: "武";
+    display: grid;
+    place-items: center;
+    width: 25px;
+    height: 28px;
+    background: #af3f2e;
+    box-shadow: inset 0 0 0 2px #af3f2e, inset 0 0 0 3px #da916a;
+    color: #ffe9ce;
+    font: 600 17px/1 "Kaiti SC", KaiTi, serif;
+    letter-spacing: 0;
+    transform: rotate(-5deg);
+  }
+  h1 small { color: #c1c6be; font: 13px/1.2 sans-serif; padding-left: 14px; border-left: 1px solid #49504d }
+  .guide { font-size: 12px; color: var(--dim); gap: 7px }
+  kbd { font: 12px/1.6 ui-monospace, monospace; padding: 0 5px; border: 1px solid #46504d; border-radius: 3px }
+  kbd + kbd { margin-left: -4px }
+  kbd:nth-child(2) { margin-left: 12px }
+  .actions { gap: 8px }
+  .tool { justify-content: center; gap: 8px; height: 40px; min-width: 42px; padding: 0 12px; border-radius: 4px }
+  .tool svg { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round }
+  .tool[aria-pressed=true] { color: var(--gold); background: #302c22 }
+  main {
+    min-width: 0;
+    display: grid;
+    grid-template-columns: minmax(0,1fr);
+    grid-template-rows: minmax(0,1fr);
+    background: #060909;
+    touch-action: pan-y pinch-zoom;
+    cursor: zoom-in;
+  }
+  main.pair { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 4px }
+  figure {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    min-height: 0;
+  }
+  figure img { display: block; width: 100%; min-height: 0; max-height: 100%; object-fit: contain; pointer-events: none }
+  figcaption { display: none; flex: none; height: 38px; gap: 12px; color: var(--gold); font-size: 13px; letter-spacing: .07em }
+  .pair figcaption { display: flex }
+  figcaption small { color: var(--dim); font-size: 12px }
+  figure p { margin: 0; padding: 12px; text-align: center; color: var(--dim) }
+  footer { border-top: 1px solid var(--line); justify-content: center }
+  nav { display: grid; width: min(100%,1150px); min-width: 0; grid-template-columns: repeat(5,minmax(0,1fr)) }
+  .choice {
+    position: relative;
+    justify-content: center;
+    min-width: 0;
+    height: 80px;
+    padding: 0 8px;
+    gap: clamp(9px,1vw,16px);
+    color: #c1c9c4;
+  }
+  .choice img { width: clamp(64px,6vw,86px); aspect-ratio: 16/9; object-fit: contain; background: #080b0b; pointer-events: none }
+  .choice span { display: grid; text-align: left; gap: 3px; white-space: nowrap }
+  .choice b { font: 600 13px/1.25 ui-monospace, monospace; color: var(--dim); letter-spacing: .06em }
+  .choice.fixed b::after { content: " · 固定"; font: 11px/1.2 sans-serif }
+  .choice.fixed { box-shadow: inset 0 2px #828c87 }
+  .choice[aria-pressed=true] {
+    color: var(--paper);
+    background: linear-gradient(#332e23, #1c1f1d);
+    box-shadow: inset 0 2px var(--gold);
+  }
+  .choice[aria-pressed=true] b { color: var(--gold) }
+  #leave { display: none }
+  .immersive { grid-template-rows: minmax(0,1fr) auto }
+  .immersive header, .immersive .choice img { display: none }
+  .immersive main { cursor: zoom-out }
+  .immersive #leave { display: flex }
+  .immersive .choice { height: 44px }
+  .immersive .choice span { display: flex; align-items: center; gap: 7px }
+  .immersive .fixed b::after { content: "" }
+  @media (hover:hover) {
+    .choice:hover, .tool:hover { background-color: #242e2d; color: var(--paper) }
+  }
+  @media (max-aspect-ratio: 1/1) {
+    main.pair { grid-template-columns: minmax(0,1fr); grid-template-rows: repeat(2,minmax(0,1fr)) }
+  }
+  @media (max-width: 920px) {
+    .guide { display: none }
+    .choice { height: 70px; font-size: 13px }
+    .choice img { width: 54px }
+  }
+  @media (max-width: 780px), (max-height: 540px) {
+    header { min-height: 46px }
+    h1 { font-size: 17px; gap: 8px }
+    h1 small { font-size: 12px; padding-left: 8px }
+    .tool { padding: 0 8px; font-size: 13px; gap: 6px }
+    .actions { gap: 0 }
+    .choice { height: 54px; font-size: 13px; padding: 0 2px; gap: 0 }
+    .choice img { display: none }
+    .choice span { text-align: center; gap: 2px }
+    figcaption { height: 30px; font-size: 12px }
+    .immersive .choice span { display: grid; gap: 0 }
+    .immersive .choice { font-size: clamp(10px,2.7vw,13px) }
+  }
+  @media (max-width: 580px) {
+    h1 small, #expand span { display: none }
+    .choice { font-size: clamp(11px,3.1vw,13px) }
+  }
+  @media (max-width: 780px) and (min-height: 541px) {
+    .choice { height: auto; padding: 10px 2px 8px; gap: 6px; flex-direction: column }
+    .choice img { display: block; width: min(93%,115px) }
+    .immersive .choice { padding: 0 }
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>江湖无禁<small>建模风格对比</small></h1>
+  <div class="guide"><kbd>1–5</kbd>选图<kbd>←</kbd><kbd>→</kbd>切换</div>
+  <div class="actions">
+    <button id="compare" class="tool" aria-pressed="false" aria-keyshortcuts="C" title="固定当前图，切换另一张对比（C）">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="1.5"/><path d="M12 4v16"/></svg>
+      <span>双图对比</span>
+    </button>
+    <button id="expand" class="tool" aria-label="沉浸全屏" aria-keyshortcuts="F" title="沉浸全屏（F）">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg>
+      <span>全屏</span>
+    </button>
+  </div>
+</header>
+<main id="stage" aria-live="polite" aria-label="建模概念图">
+  <figure id="baseline" hidden>
+    <img alt="" draggable="false">
+    <p hidden></p>
+    <figcaption><small>固定</small><span></span></figcaption>
+  </figure>
+  <figure id="candidate">
+    <img alt="" draggable="false">
+    <p hidden></p>
+    <figcaption><small>对照</small><span></span></figcaption>
+  </figure>
+</main>
+<footer>
+  <nav id="choices" aria-label="选择建模风格"></nav>
+  <button id="leave" class="tool" aria-label="退出沉浸" title="退出沉浸（Esc）">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4v5H4m16 0h-5V4m0 16v-5h5M4 15h5v5"/></svg>
+  </button>
+</footer>
+<script>
+  const styles = ['A-方块积木','B-低多边形','C-极简水墨','D-国漫赛璐璐','E-灰盒原型'];
+  const byId = id => document.getElementById(id);
+  const stage = byId('stage'), compare = byId('compare'), baseline = byId('baseline');
+  let current = 1, fixed = -1;
+  const buttons = styles.map((file, i) => {
+    const button = document.createElement('button');
+    const [letter, name] = file.split('-');
+    button.className = 'choice';
+    button.innerHTML = '<img alt="" draggable="false"><span><b></b>' + name + '</span>';
+    button.querySelector('b').textContent = letter;
+    const thumbnail = button.querySelector('img');
+    thumbnail.onerror = () => thumbnail.hidden = true;
+    thumbnail.src = file + '.png';
+    button.setAttribute('aria-keyshortcuts', i + 1);
+    button.onclick = () => select(i);
+    byId('choices').append(button);
+    return button;
+  });
+
+  function display(panel, index) {
+    const image = panel.querySelector('img'), notice = panel.querySelector('p');
+    const label = styles[index].replace('-', '　');
+    panel.querySelector('span').textContent = label;
+    image.alt = label + ' 建模概念图';
+    notice.hidden = true;
+    image.hidden = false;
+    image.onerror = () => {
+      image.hidden = true;
+      notice.textContent = '请检查同目录下的 ' + styles[index] + '.png';
+      notice.hidden = false;
+    };
+    image.src = styles[index] + '.png';
+  }
+  function render() {
+    const pair = fixed !== -1;
+    baseline.hidden = !pair;
+    stage.classList.toggle('pair', pair);
+    compare.setAttribute('aria-pressed', pair);
+    compare.querySelector('span').textContent = pair ? '退出对比' : '双图对比';
+    compare.title = pair ? '返回单图（C）' : '固定当前图，切换另一张对比（C）';
+    if (pair) display(baseline, fixed);
+    display(byId('candidate'), current);
+    buttons.forEach((button, i) => {
+      button.setAttribute('aria-pressed', i === current);
+      button.classList.toggle('fixed', i === fixed);
+      button.title = i === fixed ? '交换两图的固定位置' : styles[i].slice(2) + '（' + (i + 1) + '）';
+    });
+  }
+  function select(i) {
+    if (i === fixed) fixed = current;
+    current = i;
+    render();
+  }
+  function move(step) {
+    let next = current;
+    do { next = (next + step + styles.length) % styles.length } while (next === fixed);
+    select(next);
+  }
+  function toggleCompare() {
+    if (fixed === -1) {
+      fixed = current;
+      move(1);
+    } else {
+      fixed = -1;
+      render();
+    }
+  }
+  compare.onclick = toggleCompare;
+  render();
+
+  async function fullscreen() {
+    const enter = document.body.classList.toggle('immersive');
+    try {
+      if (enter) await document.documentElement.requestFullscreen?.();
+      else if (document.fullscreenElement) await document.exitFullscreen();
+    } catch { /* 在不支持全屏的浏览器里保留紧凑界面。 */ }
+  }
+  byId('expand').onclick = byId('leave').onclick = fullscreen;
+  document.addEventListener('fullscreenchange', () => {
+    document.body.classList.toggle('immersive', !!document.fullscreenElement);
+  });
+  document.addEventListener('keydown', event => {
+    if (event.ctrlKey || event.metaKey || event.altKey || event.isComposing) return;
+    const key = event.key.toLowerCase();
+    if (key === 'arrowleft' || key === 'arrowright') {
+      event.preventDefault();
+      move(key === 'arrowleft' ? -1 : 1);
+    } else if (!event.repeat) {
+      if (/^[1-5]$/.test(key)) select(Number(key) - 1);
+      if (key === 'c') toggleCompare();
+      if (key === 'f' || (key === 'escape' && document.body.classList.contains('immersive'))) fullscreen();
+    }
+  });
+  let start = null, dragged = false;
+  stage.onpointerdown = e => {
+    start = e.isPrimary ? e : null;
+    dragged = !e.isPrimary;
+  };
+  stage.onpointercancel = () => { start = null; dragged = true };
+  stage.onpointerup = e => {
+    if (!start || e.pointerId !== start.pointerId) return;
+    const dx = e.clientX - start.clientX, dy = e.clientY - start.clientY;
+    start = null;
+    dragged = Math.hypot(dx,dy) > 12;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.5) move(dx < 0 ? 1 : -1);
+  };
+  stage.onclick = () => { if (!dragged) fullscreen() };
+</script>
+</body>
+</html>

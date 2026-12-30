@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>临川全境　江湖无禁 · 电影写实美术图册</title>
+<style>
+:root{--paper:#f3ead9;--warm:#f5cf94;--sub:#bdb7a9;--edge:#363b36;--ink:#111613;--red:#963326;--serif:"Songti SC",STSong,"Noto Serif CJK SC",serif;color:var(--paper);background:var(--ink);font:15px/1.55 -apple-system,"PingFang SC","Microsoft Yahei",sans-serif}
+*{box-sizing:border-box}
+body,h1,h2,p,figure{margin:0}
+body:has(dialog[open]){overflow:hidden}
+a,button,select{font:inherit;color:inherit;cursor:pointer;text-decoration:none}
+button,select{border:none;background:none;padding:0}button:focus-visible,a:focus-visible,select:focus-visible{outline:2px solid var(--warm);outline-offset:3px}
+main,header,footer{width:min(1580px,93vw);margin:0 auto}
+header,footer,.logo,.control,.tool,nav,.caption,dialog section,.viewact,.viewfoot,.meta{display:flex;align-items:center}
+header,footer,.tool,.caption,dialog section,.viewfoot{justify-content:space-between}
+header{padding:24px 0 20px;gap:18px}
+.logo{gap:15px}.stamp{font:600 16px/1.14 var(--serif);padding:6px 5px;writing-mode:vertical-rl;background:var(--red);outline:1px solid #dca483;outline-offset:-3px;color:#fbe6d2;transform:rotate(-4deg)}
+h1{font:600 32px/1.2 var(--serif);letter-spacing:.15em}.subtitle{color:var(--sub);font-size:13px;letter-spacing:.09em;margin-top:4px}
+.control{gap:10px}.box,select,.viewact a{padding:8px 15px;border:1px solid #59574b;border-radius:4px;background:#1b201e;white-space:nowrap;min-height:41px}
+.lead{background:#393024;color:var(--warm);border-color:#7f6441}
+.map-scroll{overflow:auto;scrollbar-width:thin;scrollbar-color:#716551 #151914}
+.map{position:relative;width:100%;isolation:isolate;background:#1e2520}
+.map>img{width:100%;height:auto;aspect-ratio:1672/941;object-fit:contain;display:block}
+.map::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 44px #0c120e5e}
+.mark{position:absolute;z-index:1;transform:translate(-50%,-50%);white-space:nowrap;color:#fff2d7;display:flex;align-items:center;gap:7px;padding:5px 11px 5px 9px;background:#101d1ced;border:1px solid #e8bf7b9e;border-radius:3px;box-shadow:0 2px 9px #18292261;font:600 clamp(13px,1.1vw,18px)/1.4 var(--serif);letter-spacing:.06em}
+.mark i{display:block;background:#dd7252;border:1px solid #ffd8a3;width:8px;height:8px;transform:rotate(45deg)}
+[hidden],.plain .mark{display:none!important}
+.meta{font-size:13px;justify-content:space-between;padding:14px 0 28px;color:var(--sub);gap:8px}.meta button{color:var(--warm);white-space:nowrap}
+.tool{gap:15px;position:sticky;top:0;z-index:2;padding:13px 0;background:var(--ink);border-block:1px solid var(--edge)}
+nav{gap:clamp(12px,2vw,36px);overflow:auto;white-space:nowrap;scrollbar-width:none}
+nav button{min-height:38px;color:var(--sub);border-bottom:2px solid transparent}
+nav button.active{color:var(--warm);border-color:#c86546}
+select{font-size:14px;color:var(--paper);min-width:144px}
+#gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:27px 22px;margin-top:24px}
+.tile{display:block;text-align:left;min-width:0}
+.tile img{width:100%;display:block;aspect-ratio:16/9;object-fit:contain;background:#0b0d0c}
+.caption{padding:11px 1px 0;font:600 clamp(17px,1.5vw,23px)/1.45 var(--serif);letter-spacing:.05em}
+.caption small, .id{font:normal 14px ui-monospace,monospace;color:var(--warm);padding-right:12px}
+.caption svg{width:19px;stroke:var(--sub);stroke-width:1.4;fill:none}
+footer{margin-top:42px;padding:18px 0 40px;color:var(--sub);border-top:1px solid var(--edge);font-size:13px;gap:15px}
+dialog{width:100%;height:100%;padding:0;margin:0;max-width:none;max-height:none;border:none;background:#090c0a;color:var(--paper)}
+dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+dialog section,.viewfoot{padding:11px 2.4vw;gap:16px}.viewfoot,.viewact{font-size:14px}
+dialog h2{font:600 clamp(17px,1.7vw,24px) var(--serif);letter-spacing:.06em}
+.viewact{gap:14px}#frame{width:100%;height:100%;min-height:0;min-width:0;display:block;object-fit:contain;touch-action:pan-y pinch-zoom}
+#exit{padding:0 10px;font:30px/1.4 system-ui;min-width:42px}
+#pos{font:14px ui-monospace,monospace;color:var(--warm)}
+@media(hover:hover){.mark:hover{background:var(--red);border-color:var(--warm)}.tile:hover img{outline:1px solid var(--warm);outline-offset:3px}.box:hover,.tile:hover,.viewact a:hover,button:hover,a:hover{color:var(--warm)}}
+@media(min-width:1120px) and (min-aspect-ratio: 3/2){.map{width:min(100%,145vh);margin:auto}.map-scroll{background:#0e120f}}
+@media(max-width:950px){.tool{flex-wrap:wrap;gap:8px}nav{width:100%;gap:21px}select{max-width:100%;width:100%}.map{min-width:815px}#gallery{gap:20px 13px}.subtitle{font-size:12px}}
+@media(max-width:680px){header{align-items:flex-start;padding:17px 0;flex-wrap:wrap;gap:12px}.logo{gap:11px}.control{width:100%}.control>*{flex:1}.box,.viewact a{font-size:13px;padding:7px 10px}.mark{padding:7px}.meta{font-size:12px;padding:10px 0 19px}.tool{padding:7px 0}.map{min-width:760px}h1{font-size:27px}#gallery{grid-template-columns:1fr;margin-top:17px}.caption{padding-top:7px}.viewact{gap:7px}.viewact .words{display:none}dialog section{padding-left:14px;gap:6px}.id{padding-right:5px}.viewfoot{padding:10px 12px 20px}footer{flex-wrap:wrap}}
+</style>
+</head>
+<body>
+<header>
+<div class="logo"><span class="stamp" aria-hidden="true">江湖</span><div><h1>临川全境</h1><p class="subtitle">江湖无禁　·　电影写实建模参考　/　40 幅</p></div></div>
+<div class="control"><button class="box" id="labels" aria-pressed="true">隐藏地名</button><button class="box lead" id="panorama">看全境鸟瞰　↗</button></div>
+</header>
+<main>
+<div class="map-scroll" id="mwrap"><div class="map" id="map"><img alt="临川舆图，南湖连通城内河，西接茶山，北通山峡" src="原图/02-山河与城池总图.png"></div></div>
+<div class="meta"><span id="maptip">点击地名看近景。位置示意以北为上，建筑形制以分图为准。</span><button id="world">无标记原图 ↗</button></div>
+<div class="tool" id="tool"><nav id="tabs" aria-label="按题材查看"></nav><select aria-label="按游戏场景查看" id="route"><option value="">按游戏场景查看</option></select></div>
+<div id="gallery" aria-live="polite"></div>
+</main>
+<footer><span>静态概念图　·　画面与地标仅供建模选型，未改动游戏</span><a href="#top">回到总图 ↑</a></footer>
+<dialog id="view" aria-labelledby="cap">
+<section><h2 id="cap"></h2><div class="viewact"><a id="prompt" class="words" target="_blank" rel="noopener">提示词</a><a id="full" target="_blank" rel="noopener">原图 ↗</a><button aria-label="关闭" id="exit">×</button></div></section>
+<img id="frame" alt="">
+<div class="viewfoot"><button id="prev" class="box">←　上一张</button><span id="pos"></span><button id="next" class="box">下一张　→</button></div>
+</dialog>
+<script>
+const files=["01-临川全境鸟瞰","02-山河与城池总图","03-白石桥主城鸟瞰","04-白石桥与镖队","05-西街早市与醉月楼","06-西镖局与马院","07-北街与飞檐路线","08-醉月楼内外结构","09-东码头与南仓","10-演武场与东城门","11-行宫与藏卷阁","12-县衙与牢院","13-听竹谷","14-落霞崖与东渡","15-雪夜栖云寺","16-西郊茶山驿道","17-北岭关隘","18-南湖渔村与芦荡","19-红巾剑客三视图","20-主角细节与身法","21-江湖故人","22-市井百姓","23-镖局与江湖客","24-捕快与官兵","25-剑与鞘","26-兵器与护具","27-坐骑与马具","28-镖车与驿车","29-渡船与货船","30-江南民居构件","31-桥梁码头与攀爬构件","32-市井道具与任务物件","33-白石桥四时天气","34-酒楼拔剑","35-雨夜追杀","36-一掌破阵","37-烟波渡与春汛","38-柳汀救火与水上漂","39-山水植被与地表","40-茶肆药铺与客房"], sets=[["全部",[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40]],["山河城池",[1,2,3,13,14,15,16,17,18,37,38]],["街市楼阁",[4,5,6,7,8,9,10,11,12,40]],["人物兵器",[19,20,21,22,23,24,25,26]],["车马舟船",[27,28,29]],["构件道具",[30,31,32,39]],["天候与交锋",[33,34,35,36,38]]], routes=[["自由江湖",1,2,3,16,17,18,19,22,27],["飞檐走壁",7,20,30,31],["屋顶追逐",7,24,35],["水上漂",37,38,29],["竹林决战",13,21,25],["悬崖飞跃",14,39,37],["一人敌百",10,24,26,36],["夜闯行宫",11,24,32],["街头混战",5,22,23,32],["劫狱逃亡",12,21,24,28],["江湖生活",8,21,22,32,40],["飞檐劫镖",4,6,7,23,27,28],["隔墙抛袋",3,4,7,28,32],["骤雨湿瓦",7,30,33,35],["渡口失火",38,29,31],["春汛争渡",37,22,28,29,32],["酒楼冒名客",8,19,21,40],["雪夜失约",15,13,21,39],["酒楼拔剑",34,8,19,20,23,25],["雨夜追杀",35,7,20,23,33],["一掌破阵",36,10,21,24,26],["醉月楼单挑",8,34,23,25,26]],pins=[[16,"茶山驿道",10,23],[17,"北岭关隘",36,9],[14,"落霞崖",48,20],[15,"栖云寺",78,11],[13,"听竹谷",88,30],[37,"烟波渡",43,30],[11,"行宫",67,41],[5,"醉月楼",27,49],[4,"白石桥",46,54],[10,"演武场",72,64],[9,"东码头",51,67],[18,"南湖",62,86]];
+const el=id=>document.getElementById(id), img=n=>'原图/'+files[n-1]+'.png', title=n=>files[n-1].slice(3), num=n=>String(n).padStart(2,'0'), gallery=el('gallery'),view=el('view');
+let which=0,group=sets[0][1],list=group;
+function show(n,seq=sets[0][1]){
+  list=seq;which=seq.indexOf(n);
+  el('cap').innerHTML='<span class="id">'+num(n)+'</span> '+title(n);
+  el('frame').src=el('full').href=img(n);el('frame').alt=title(n);
+  el('prompt').href='提示词/'+files[n-1]+'.txt';
+  el('pos').textContent=num(which+1)+' / '+num(seq.length);
+  if(!view.open)view.showModal()
+}
+function jump(d){show(list[(which+list.length+d)%list.length],list)}
+function button(where,css,title,fn){const b=document.createElement('button');b.type='button';b.className=css;b.textContent=title;b.onclick=fn;where.append(b);return b}
+pins.forEach(([n,t,x,y])=>{const b=button(el('map'),'mark',t,()=>show(n));b.style.left=x+'%';b.style.top=y+'%';b.setAttribute('aria-label','查看'+title(n));b.prepend(document.createElement('i'))})
+el('labels').onclick=function(){const plain=el('map').classList.toggle('plain');this.textContent=plain?'显示地名':'隐藏地名';this.setAttribute('aria-pressed',String(!plain))}
+el('panorama').onclick=()=>show(1);el('world').onclick=()=>show(2);
+sets.forEach(([t,ids],i)=>button(el('tabs'),'tab',t,()=>{el('route').value='';paint(ids,i,true)}))
+routes.forEach(([t],i)=>el('route').add(new Option(num(i)+'　'+t,String(i))))
+el('route').onchange=function(){this.value===''?paint(sets[0][1],0,true):paint(routes[Number(this.value)].slice(1),-1,true)}
+function paint(ids,active,scroll=false){
+  group=ids;gallery.replaceChildren()
+  Array.from(el('tabs').children).forEach((b,i)=>{b.classList.toggle('active',i===active);b.setAttribute('aria-pressed',String(i===active))})
+  ids.forEach((n,i)=>{
+    const b=button(gallery,'tile','',()=>show(n,group))
+    b.innerHTML='<img loading="'+(i<2?'eager':'lazy')+'" decoding="async" alt="" src="'+img(n)+'"><div class="caption"><span><small>'+num(n)+'</small>'+title(n)+'</span><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M4 9V4h5m2 0h5v5m0 2v5h-5m-2 0H4v-5"/></svg></div>'
+  })
+  if(scroll){window.scrollTo(0,window.scrollY+gallery.getBoundingClientRect().top-el('tool').offsetHeight-19)}
+}
+paint(group,0)
+el('prev').onclick=()=>jump(-1);el('next').onclick=()=>jump(1);el('exit').onclick=()=>view.close()
+document.addEventListener('keydown',e=>{if(!view.open||e.metaKey||e.altKey||e.ctrlKey)return;if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();jump(e.key==='ArrowLeft'?-1:1)}})
+let begin=null;
+el('frame').addEventListener('touchstart',e=>{begin=e.touches.length===1?e.touches[0]:null},{passive:true})
+el('frame').addEventListener('touchend',e=>{if(!begin)return;const dx=e.changedTouches[0].clientX-begin.clientX,dy=e.changedTouches[0].clientY-begin.clientY;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5)jump(dx>0?-1:1);begin=null},{passive:true})
+const pane=el('mwrap')
+if(pane.scrollWidth>pane.clientWidth){pane.scrollLeft=(pane.scrollWidth-pane.clientWidth)*.46;el('maptip').textContent='左右滑动总图，点地名看近景。'}
+</script>
+</body>
+</html>

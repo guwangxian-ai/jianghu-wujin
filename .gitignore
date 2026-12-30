@@ -1,8 +1,7 @@
 # Local release archives, design history and earlier snapshots
 /*.app/
 /发行/
-/概念图/
-/项目文档/
+/概念图/**/*.zip
 /开始游戏*.md
 /打包/Jianghu.iconset/
 

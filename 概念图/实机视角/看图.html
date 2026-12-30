@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>江湖无禁 · 游戏概念图</title>
+<style>
+  * { box-sizing: border-box }
+  body {
+    --gold: #d5b57b;
+    margin: 0;
+    height: 100vh;
+    height: 100dvh;
+    padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    grid-template-rows: minmax(0,1fr) auto;
+    align-items: center;
+    background: #0d1111;
+    color: #f6eddc;
+    font: 14px/1.35 -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+    user-select: none;
+  }
+  button, a, select { font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent }
+  button { border: 0; background: none; padding: 0 }
+  a { text-decoration: none }
+  svg { flex: none; width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round }
+  #stage {
+    position: relative;
+    grid-column: 1 / -1;
+    grid-row: 1;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    min-width: 0;
+    touch-action: pan-y pinch-zoom;
+    cursor: zoom-in;
+    background: #060908;
+    overflow: hidden;
+  }
+  img { position: absolute; inset: 0; object-fit: contain; width: 100%; height: 100%; pointer-events: none }
+  #message { color: var(--gold); font-size: 15px }
+  header, nav, footer { display: flex; align-items: center; min-width: 0; height: 62px }
+  header { padding-left: clamp(12px, 2vw, 32px); gap: 12px; white-space: nowrap }
+  h1 { margin: 0; font: 600 20px/1 "Songti SC", "STSong", SimSun, serif; letter-spacing: .12em }
+  header small { color: #cebfa7; letter-spacing: .12em; border-left: 1px solid #565247; padding-left: 12px }
+  header::before {
+    content: "武";
+    display: grid;
+    place-items: center;
+    color: #feeeda;
+    background: #ac422f;
+    font: 600 17px/1 "Kaiti SC", KaiTi, serif;
+    width: 24px;
+    height: 27px;
+    box-shadow: inset 0 0 0 2px #ac422f, inset 0 0 0 3px #e19a74;
+    transform: rotate(-5deg);
+  }
+  nav { justify-content: center; gap: 6px }
+  footer { justify-content: flex-end; gap: 6px; padding-right: clamp(6px, 1.5vw, 24px) }
+  .control, #picker {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0 12px;
+    gap: 8px;
+  }
+  #picker { position: relative; gap: 12px }
+  #picker svg { width: 14px; color: var(--gold) }
+  select { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; font-size: 16px }
+  #count { font: 13px/1 ui-monospace, monospace; color: var(--gold); white-space: nowrap }
+  #scene { font: 600 18px/1.3 "Songti SC", "STSong", SimSun, serif; letter-spacing: .08em; white-space: nowrap }
+  .control:focus-visible, #picker:focus-within, #stage:focus-visible { outline: 2px solid var(--gold); outline-offset: -2px }
+  @media (hover:hover) {
+    .control:hover, #picker:hover { background: #252823; color: var(--gold) }
+  }
+  @media (max-width: 850px) {
+    header small, footer span { display: none }
+    header, nav, footer { height: 52px }
+    header { gap: 8px }
+    nav, footer { gap: 0 }
+    h1 { font-size: 17px }
+    #picker { gap: 8px; padding: 0 6px }
+  }
+  @media (max-height: 530px) {
+    header, nav, footer { height: 44px }
+  }
+  @media (max-width: 560px) {
+    body {
+      grid-template-columns: 1fr auto;
+      grid-template-rows: auto minmax(0, min(65vw, 100% - 104px)) auto;
+      align-content: center;
+    }
+    #stage { grid-row: 2 }
+    header { grid-column: 1; grid-row: 1 }
+    footer { grid-column: 2; grid-row: 1 }
+    nav { grid-row: 3; grid-column: 1 / -1; justify-content: space-between; padding: 0 8px }
+  }
+  body.immersive { grid-template-rows: minmax(0,1fr); grid-template-columns: minmax(0,1fr) }
+  .immersive #stage { cursor: zoom-out; grid-row: 1 }
+  .immersive header, .immersive nav, .immersive footer { display: none }
+</style>
+</head>
+<body>
+<header><h1>江湖无禁</h1><small>游戏概念图</small></header>
+<button id="stage" type="button" aria-label="沉浸看图，点按退出" aria-keyshortcuts="F">
+  <img id="frame" draggable="false" alt="">
+  <span id="message" role="status"></span>
+</button>
+<nav aria-label="切换场景">
+  <button class="control" id="previous" type="button" title="上一张（←）" aria-label="上一张" aria-keyshortcuts="ArrowLeft">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>
+  </button>
+  <div id="picker">
+    <span id="count"></span><span id="scene" aria-live="polite"></span>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg>
+    <select id="jump" aria-label="选择场景"></select>
+  </div>
+  <button class="control" id="next" type="button" title="下一张（→）" aria-label="下一张" aria-keyshortcuts="ArrowRight">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+  </button>
+</nav>
+<footer>
+  <a class="control" id="original" target="_blank" rel="noopener" aria-label="打开原图" title="打开原图">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 5H4v15h15v-6M14 4h6v6M20 4l-9 9"/></svg>
+    <span>原图</span>
+  </a>
+  <button class="control" id="expand" type="button" title="沉浸看图（F），点按画面退出" aria-label="沉浸看图">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg>
+    <span>沉浸</span>
+  </button>
+</footer>
+<script>
+  const names = ['飞檐走壁','屋顶追逐','水上漂','竹林决战','悬崖飞跃','一人敌百','夜闯皇宫','街头混战','劫狱逃亡','江湖生活'];
+  const byId = id => document.getElementById(id);
+  const stage = byId('stage'), frame = byId('frame'), jump = byId('jump');
+  const number = i => String(i + 1).padStart(2, '0');
+  let current = 0;
+  names.forEach((name, i) => jump.add(new Option(number(i) + '　' + name, i)));
+  function show(i) {
+    current = (i + names.length) % names.length;
+    const name = names[current];
+    const path = number(current) + '-' + name + '.png';
+    document.title = name + ' · 江湖无禁概念图';
+    byId('count').textContent = number(current) + ' / ' + names.length;
+    byId('scene').textContent = name;
+    byId('original').href = path;
+    jump.selectedIndex = current;
+    byId('message').textContent = '';
+    frame.alt = name + ' · 游戏概念图';
+    frame.hidden = false;
+    frame.src = path;
+  }
+  frame.onerror = () => {
+    frame.hidden = true;
+    byId('message').textContent = '未找到「' + names[current] + '」原图，请检查同目录的 PNG 文件。';
+  };
+  byId('previous').onclick = () => show(current - 1);
+  byId('next').onclick = () => show(current + 1);
+  jump.onchange = () => show(jump.selectedIndex);
+  show(0);
+
+  function setImmersive(active) {
+    document.body.classList.toggle('immersive', active);
+    stage.setAttribute('aria-label', active ? '退出沉浸看图' : '沉浸看图，点按退出');
+  }
+  async function toggle() {
+    const active = !document.body.classList.contains('immersive');
+    setImmersive(active);
+    try {
+      if (active) await document.documentElement.requestFullscreen?.();
+      else if (document.fullscreenElement) await document.exitFullscreen();
+    } catch { /* 浏览器不允许全屏时仍可在当前窗口中隐藏控制栏。 */ }
+  }
+  document.addEventListener('fullscreenchange', () => setImmersive(!!document.fullscreenElement));
+  byId('expand').onclick = toggle;
+  document.addEventListener('keydown', event => {
+    if (event.ctrlKey || event.metaKey || event.altKey) return;
+    if (event.key === 'Escape' && document.body.classList.contains('immersive')) toggle();
+    else if (event.key.toLowerCase() === 'f' && !event.repeat) toggle();
+    else if (['ArrowLeft','ArrowRight'].includes(event.key)) {
+      event.preventDefault();
+      show(current + (event.key === 'ArrowLeft' ? -1 : 1));
+    }
+  });
+  let start = null, swiped = false;
+  stage.onpointerdown = event => {
+    start = event.isPrimary ? event : null;
+    swiped = false;
+  };
+  stage.onpointercancel = () => { start = null };
+  stage.onpointerup = event => {
+    if (!start || event.pointerId !== start.pointerId) return;
+    const dx = event.clientX - start.clientX, dy = event.clientY - start.clientY;
+    start = null;
+    if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+      swiped = true;
+      show(current + (dx < 0 ? 1 : -1));
+    }
+  };
+  stage.onclick = event => { if (!swiped || !event.detail) toggle() };
+</script>
+</body>
+</html>
